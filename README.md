@@ -1,37 +1,42 @@
-# Deb to IPA
+# Block Blast pour calculatrice NumWorks
 
-▶️ Convert an application from a deb to an IPA with a GitHub workflow.
+Ce dépôt contient un jeu **Block Blast** complet et jouable en MicroPython pour la calculatrice NumWorks.
 
----
+Le fichier principal est [`block_blast_numworks.py`](block_blast_numworks.py). Il utilise uniquement les modules NumWorks standards `kandinsky`, `ion`, `time` et `random`.
 
-# How to use
+## Installation sur NumWorks
 
-* Click fork on the top right, then click create fork
-   * A GitHub account is required, it's free!
-> ![image](https://user-images.githubusercontent.com/18669106/180668388-fea832be-dd8d-4387-bb00-64637ec8c4a5.png)\
-> ![image](https://user-images.githubusercontent.com/18669106/180667994-4f5e257d-a701-43a3-9613-f860c3990f44.png)
+1. Ouvre l'application **Python** de ta calculatrice NumWorks.
+2. Crée un nouveau script nommé `block_blast`.
+3. Copie le contenu de `block_blast_numworks.py` dans ce script.
+4. Lance le script avec **OK** ou **EXE**.
 
-* If you have made a fork before, click fetch upstream then fetch and merge
-   * This should be done every time you want to convert a deb
-> ![image](https://user-images.githubusercontent.com/18669106/180668039-895bf508-34ba-4f68-84c2-9dd86b068efa.png)
+Tu peux aussi transférer le fichier depuis l'éditeur Python NumWorks en ligne, puis l'envoyer vers ta calculatrice.
 
-* Click Actions on the top, then enable actions
-> ![image](https://user-images.githubusercontent.com/18669106/180668059-cbfb4099-e40c-4828-b505-1532c6ae326f.png)
+## Commandes
 
-* Click run script on the left, then click run workflow on the right
-> ![image](https://user-images.githubusercontent.com/18669106/180668091-29077082-8738-4b00-85a2-93b24c97b1b4.png)
+| Touche | Action |
+| --- | --- |
+| Flèches | Déplacer la pièce sélectionnée sur la grille |
+| OK | Poser la pièce |
+| EXE | Choisir la pièce à poser en premier, deuxième ou troisième |
+| Backspace | Choisir aussi une autre pièce disponible |
+| OK ou EXE après défaite | Recommencer une partie |
 
-* Paste in the **direct** URL to a deb file in the box, then press run workflow
-   * Like [this](https://github.com/D0m0/CocoaTop/releases/download/2.2.3/ru.domo.cocoatop64_2.2.3_iphoneos-arm.deb), for example
-> ![image](https://user-images.githubusercontent.com/18669106/180668191-318d1098-fa80-4e34-ab69-94e02df56975.png)
+## Règles du jeu
 
-* Wait for the workflow to be finished, then click on it
-> ![image](https://user-images.githubusercontent.com/18669106/180668274-44ec62d7-0be2-47c7-a8ac-ed19fb5e4c5f.png)
+- La grille fait 8 × 8 cases.
+- Trois blocs sont proposés à droite de l'écran.
+- Appuie sur **EXE** avant de poser pour choisir quel bloc utiliser en premier, en deuxième ou en troisième.
+- Place les blocs pour remplir des lignes ou des colonnes.
+- Une ligne ou une colonne pleine disparaît et rapporte des points bonus.
+- Quand les trois blocs ont été posés, trois nouveaux blocs apparaissent.
+- La partie se termine lorsqu'aucun bloc restant ne peut être placé, puis un écran de défaite affiche ton score et le meilleur score.
 
-* Download the artifact, unzip it, and send the IPA file to your iDevice!
-   * Airdropping the file is probably the easiest, but you can use something like Dropbox or Mega.
-> ![image](https://user-images.githubusercontent.com/18669106/180668328-12083245-2ef8-43e1-8622-42acbe6dc33c.png)
+## Développement
 
-# License
+Le script est volontairement autonome pour rester facile à copier sur NumWorks. Les déplacements ne redessinent que les cases concernées afin de limiter le scintillement sur la calculatrice. Un contrôle syntaxique CPython peut être lancé avec :
 
-Deb to IPA is licensed under the BSD-3-Clause license, and can be found [here](https://github.com/itsnebulalol/deb-to-ipa/blob/main/LICENSE).
+```bash
+python3 -m py_compile block_blast_numworks.py
+```
